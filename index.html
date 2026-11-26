@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ahmed Ibrahim — Machine Learning Engineer & Data Scientist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090d16;
+      --bg-surface: #101726;
+      --bg-card: #151f33;
+      --bg-card-hover: #1c2a45;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(16, 185, 129, 0.3);
+      --primary: #10b981;
+      --primary-glow: rgba(16, 185, 129, 0.22);
+      --secondary: #06b6d4;
+      --accent: #f59e0b;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-dim: #64748b;
+      --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius: 12px;
+      --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 85% 65%, rgba(6, 182, 212, 0.06) 0%, transparent 45%);
+      background-attachment: fixed;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 13, 22, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-badge {
+      background: var(--primary);
+      color: #052e16;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn-upwork {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #14a800;
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      box-shadow: 0 4px 14px rgba(20, 168, 0, 0.25);
+    }
+
+    .btn-upwork:hover {
+      background: #108a00;
+      transform: translateY(-1px);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 90px 0 60px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid var(--border-accent);
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      color: var(--primary);
+      font-family: var(--font-mono);
+      margin-bottom: 24px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--primary);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--primary);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.15); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 .highlight {
+      background: linear-gradient(120deg, #10b981 0%, #06b6d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-bio {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      max-width: 580px;
+      line-height: 1.7;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #032b1d;
+    }
+
+    .btn-primary:hover {
+      background: #0ea372;
+      box-shadow: 0 0 22px var(--primary-glow);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Terminal / Interactive Hero Card */
+    .hero-console {
+      background: #0c121d;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+
+    .console-header {
+      background: #111827;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .window-controls {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .dot-red { background: #ef4444; }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green { background: #10b981; }
+
+    .console-title {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    .console-body {
+      padding: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      line-height: 1.7;
+    }
+
+    .code-comment { color: var(--text-dim); }
+    .code-keyword { color: #f472b6; }
+    .code-fn { color: #60a5fa; }
+    .code-str { color: #34d399; }
+    .code-val { color: #fbbf24; }
+
+    /* Highlights / Stats strip */
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 50px;
+      padding: 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .metric-item {
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+
+    .metric-item:last-child {
+      border-right: none;
+    }
+
+    .metric-number {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--primary);
+      font-family: var(--font-mono);
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Section Styling */
+    section {
+      padding: 85px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 620px;
+      margin-bottom: 45px;
+    }
+
+    /* Client Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px 24px;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .service-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.4);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid var(--border-accent);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      color: var(--primary);
+    }
+
+    .service-card h3 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .deliverables {
+      list-style: none;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .deliverables li {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .deliverables li span {
+      color: var(--primary);
+    }
+
+    /* Projects Section */
+    .filter-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: #032b1d;
+      font-weight: 600;
+      border-color: var(--primary);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 28px;
+    }
+
+    .project-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .project-card:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-4px);
+    }
+
+    .project-preview {
+      height: 180px;
+      background: #0d1424;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-metric {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(16, 185, 129, 0.2);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--primary);
+      color: #34d399;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 9999px;
+    }
+
+    .project-content {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .project-category {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .project-title {
+      font-size: 1.22rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .project-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .project-highlights {
+      list-style: none;
+      margin-bottom: 20px;
+      font-size: 0.82rem;
+      color: var(--text-dim);
+    }
+
+    .project-highlights li {
+      margin-bottom: 5px;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .project-highlights li::before {
+      content: "▹";
+      color: var(--primary);
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 14px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    .project-link {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Skills / Tech Matrix */
+    .skills-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .skill-box h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skill-box h4 span {
+      color: var(--primary);
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-badge {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      color: #cbd5e1;
+    }
+
+    /* Trust / Why Clients Hire Me */
+    .why-hire-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .why-card {
+      padding: 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .why-num {
+      font-family: var(--font-mono);
+      color: var(--primary);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .why-card h4 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .why-card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Experience / Background */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 24px;
+      padding: 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .timeline-date {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--primary);
+    }
+
+    .timeline-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .timeline-company {
+      font-size: 0.88rem;
+      color: var(--secondary);
+      margin-bottom: 10px;
+    }
+
+    .timeline-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* CTA / Contact Section */
+    .cta-box {
+      background: linear-gradient(135deg, #101c30 0%, #0d1624 100%);
+      border: 1px solid var(--border-accent);
+      border-radius: 16px;
+      padding: 60px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .cta-box p {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 32px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .metric-strip { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      .metric-item:nth-child(2) { border-right: none; }
+      .timeline-item { grid-template-columns: 1fr; gap: 8px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#" class="logo">
+        <span class="logo-badge">ML / AI</span>
+        <span>Ahmed Ibrahim</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Client Work</a></li>
+        <li><a href="#skills">Tech Stack</a></li>
+        <li><a href="#about">Experience</a></li>
+        <li>
+          <a href="https://www.upwork.com" target="_blank" rel="noopener noreferrer" class="btn-upwork">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.229l.228-1.076l.008-.042c.205-1.072.775-3.085 2.838-3.085c1.439 0 2.533 1.104 2.533 2.571c0 1.464-1.094 2.861-2.525 2.861zm3.882-2.861c0-2.586-1.93-4.52-4.415-4.52c-2.457 0-4.004 1.761-4.706 3.59c-.932-.71-1.637-1.674-2.115-2.731l-.226-.499H8.26v6.78c0 1.637-.648 3.197-2.072 3.197c-1.424 0-2.072-1.56-2.072-3.197V6.638H1.396v6.78c0 3.018 1.954 5.093 4.792 5.093c2.838 0 4.792-2.075 4.792-5.093v-1.895c.504 1.134 1.258 2.196 2.298 3.037l-1.92 8.922h2.784l1.378-6.41c1.02.593 2.214.945 3.523.945c3.088 0 5.498-2.38 5.498-6.41z"/></svg>
+            Hire on Upwork
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            Available for Freelance &amp; Contract Work
+          </div>
+          <h1>Turn Raw Data into <span class="highlight">Predictive Value &amp; AI Solutions</span></h1>
+          <p class="hero-bio">
+            Machine Learning Engineer &amp; Data Scientist specialized in building end-to-end predictive pipelines, data preprocessing, and computer vision models. I translate complex business data into deployable, high-accuracy intelligence.
+          </p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">Explore Proven Projects</a>
+            <a href="#contact" class="btn btn-secondary">Request a Consultation</a>
+          </div>
+        </div>
+
+        <!-- Terminal Console Preview -->
+        <div class="hero-console">
+          <div class="console-header">
+            <div class="window-controls">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+            </div>
+            <span class="console-title">pipeline_evaluation.py</span>
+          </div>
+          <div class="console-body">
+            <p><span class="code-comment"># Production-grade ML modeling</span></p>
+            <p><span class="code-keyword">import</span> machine_learning <span class="code-keyword">as</span> ml</p>
+            <p><span class="code-keyword">from</span> data_engine <span class="code-keyword">import</span> Pipeline, CleanData</p>
+            <br>
+            <p>dataset = CleanData(<span class="code-str">"client_data.parquet"</span>)</p>
+            <p>model = ml.EnsembleClassifier(tuning=<span class="code-val">True</span>)</p>
+            <p>model.<span class="code-fn">fit_predict</span>(dataset.features)</p>
+            <br>
+            <p><span class="code-comment"># Optimized Model Performance</span></p>
+            <p>&gt;&gt; ROC_AUC_Score: <span class="code-val">0.938</span></p>
+            <p>&gt;&gt; Feature_Importance: <span class="code-str">["age", "cholesterol", "max_hr"]</span></p>
+            <p>&gt;&gt; Status: <span class="code-str">"Ready for Production Deployment"</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Metrics Strip -->
+      <div class="metric-strip">
+        <div class="metric-item">
+          <div class="metric-number">90%+</div>
+          <div class="metric-label">Model Precision Target</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-number">100%</div>
+          <div class="metric-label">Clean &amp; Documented Code</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-number">&lt; 24h</div>
+          <div class="metric-label">Proposal &amp; Response Time</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-number">End-to-End</div>
+          <div class="metric-label">From EDA to Predictions</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Client-Centric Services -->
+  <section id="services">
+    <div class="container">
+      <span class="section-tag">How I Deliver Value</span>
+      <h2 class="section-title">Services Tailored for Fast-Moving Businesses</h2>
+      <p class="section-subtitle">Whether you need an automated predictive model, deep exploratory analysis, or computer vision automation, I build robust, reproducible code.</p>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+          </div>
+          <h3>Machine Learning Solutions</h3>
+          <p>Supervised and unsupervised models tuned to optimize your business KPIs with high accuracy and low false-positive rates.</p>
+          <ul class="deliverables">
+            <li><span>✓</span> Predictive Classification &amp; Regression</li>
+            <li><span>✓</span> Feature Engineering &amp; Hyperparameter Tuning</li>
+            <li><span>✓</span> Model Benchmarking (ROC-AUC, F1-Score)</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          </div>
+          <h3>Exploratory Data Analysis (EDA)</h3>
+          <p>Transforming ambiguous tabular datasets into clean, actionable executive reports and visualization dashboards.</p>
+          <ul class="deliverables">
+            <li><span>✓</span> Rigorous Data Cleaning &amp; Imputation</li>
+            <li><span>✓</span> Statistical Correlation &amp; Trend Detection</li>
+            <li><span>✓</span> Matplotlib / Seaborn Visual Summaries</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+          </div>
+          <h3>Computer Vision Workflows</h3>
+          <p>Automated visual recognition, image filtering, and classification for visual data handling and inspection tasks.</p>
+          <ul class="deliverables">
+            <li><span>✓</span> Image Preprocessing &amp; Augmentation</li>
+            <li><span>✓</span> Deep Learning-based Classification</li>
+            <li><span>✓</span> OpenCV-driven Detection Pipelines</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          </div>
+          <h3>SQL &amp; Data Engineering</h3>
+          <p>Robust database structuring, querying, and schema normalization to ensure data integrity and lightning-fast queries.</p>
+          <ul class="deliverables">
+            <li><span>✓</span> Relational Schema Architecture (ERD)</li>
+            <li><span>✓</span> Complex Aggregation Queries &amp; Views</li>
+            <li><span>✓</span> Data Extraction &amp; Pipeline Automation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section (Case Studies) -->
+  <section id="projects">
+    <div class="container">
+      <span class="section-tag">Proof of Capability</span>
+      <h2 class="section-title">Featured Case Studies</h2>
+      <p class="section-subtitle">Real-world implementations detailing the business problem, engineering approach, and measurable outcomes.</p>
+
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="ml">Machine Learning</button>
+        <button class="filter-btn" data-filter="cv">Computer Vision</button>
+        <button class="filter-btn" data-filter="data">Data &amp; SQL</button>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <div class="project-card" data-category="ml">
+          <div class="project-preview">
+            <span class="badge-metric">ROC-AUC 0.92</span>
+            <!-- Custom SVG Plot -->
+            <svg width="220" height="120" viewBox="0 0 220 120">
+              <line x1="30" y1="100" x2="200" y2="100" stroke="#334155" stroke-width="1.5"/>
+              <line x1="30" y1="100" x2="30" y2="15" stroke="#334155" stroke-width="1.5"/>
+              <path d="M30 100 Q 45 35, 200 20" fill="none" stroke="#10b981" stroke-width="2.5"/>
+              <line x1="30" y1="100" x2="200" y2="20" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/>
+              <circle cx="90" cy="42" r="3.5" fill="#f59e0b"/>
+            </svg>
+          </div>
+          <div class="project-content">
+            <span class="project-category">Clinical Machine Learning</span>
+            <h3 class="project-title">Patient Risk Prediction Engine</h3>
+            <p class="project-desc">Designed an automated diagnostic classifier predicting cardiovascular risk factors from non-invasive patient clinical markers with high recall.</p>
+            <ul class="project-highlights">
+              <li>Engineered clean pipeline handling missing values &amp; categorical encoding</li>
+              <li>Benchmarked Random Forest, Logistic Regression, KNN &amp; Decision Trees</li>
+              <li>Achieved optimal recall to reduce fatal false-negative rates</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tag">Python</span>
+              <span class="tag">Scikit-learn</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">ROC-AUC</span>
+              <span class="tag">Ensemble Models</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-link">View Architecture &amp; Code →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card" data-category="data">
+          <div class="project-preview">
+            <span class="badge-metric">3NF Optimized</span>
+            <!-- Database Schema SVG -->
+            <svg width="220" height="120" viewBox="0 0 220 120">
+              <rect x="25" y="20" width="60" height="35" rx="4" fill="#1e293b" stroke="#06b6d4" stroke-width="1.2"/>
+              <rect x="135" y="20" width="60" height="35" rx="4" fill="#1e293b" stroke="#06b6d4" stroke-width="1.2"/>
+              <rect x="80" y="75" width="60" height="35" rx="4" fill="#1e293b" stroke="#10b981" stroke-width="1.2"/>
+              <line x1="85" y1="37" x2="135" y2="37" stroke="#64748b" stroke-dasharray="2 2"/>
+              <line x1="55" y1="55" x2="80" y2="85" stroke="#64748b"/>
+              <line x1="165" y1="55" x2="140" y2="85" stroke="#64748b"/>
+            </svg>
+          </div>
+          <div class="project-content">
+            <span class="project-category">Database &amp; ETL Systems</span>
+            <h3 class="project-title">Enterprise Inventory &amp; Order Relational Engine</h3>
+            <p class="project-desc">Engineered a relational database from conceptual modeling to 3NF schema, supporting thousands of concurrent transactional queries.</p>
+            <ul class="project-highlights">
+              <li>Designed entity-relationship diagrams for users, orders, and catalogs</li>
+              <li>Wrote high-speed SQL queries with indexing and foreign-key constraints</li>
+              <li>Produced aggregated management revenue reports via analytical SQL</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tag">SQL</span>
+              <span class="tag">Relational Modeling</span>
+              <span class="tag">PostgreSQL/MySQL</span>
+              <span class="tag">Query Optimization</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-link">View SQL Schemas →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card" data-category="cv">
+          <div class="project-preview">
+            <span class="badge-metric">Computer Vision</span>
+            <!-- Computer Vision SVG -->
+            <svg width="220" height="120" viewBox="0 0 220 120">
+              <rect x="50" y="25" width="120" height="70" rx="6" fill="#111827" stroke="#38bdf8" stroke-width="1.5"/>
+              <line x1="50" y1="45" x2="170" y2="45" stroke="#10b981" stroke-width="1" stroke-opacity="0.7"/>
+              <line x1="50" y1="75" x2="170" y2="75" stroke="#10b981" stroke-width="1" stroke-opacity="0.7"/>
+              <circle cx="110" cy="60" r="18" fill="none" stroke="#f59e0b" stroke-width="2"/>
+              <rect x="85" y="35" width="50" height="50" fill="none" stroke="#ec4899" stroke-width="1" stroke-dasharray="3 2"/>
+            </svg>
+          </div>
+          <div class="project-content">
+            <span class="project-category">Deep Learning &amp; CV</span>
+            <h3 class="project-title">Automated Visual Feature Classifier</h3>
+            <p class="project-desc">Implemented image preprocessing, normalization, and deep learning filters for visual defect identification and classification.</p>
+            <ul class="project-highlights">
+              <li>Applied thresholding, contour detection, and kernel convolutions</li>
+              <li>Constructed image augmentation pipelines to prevent overfitting</li>
+              <li>Integrated evaluation metrics for multi-class visual recognition</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tag">OpenCV</span>
+              <span class="tag">Deep Learning</span>
+              <span class="tag">Image Augmentation</span>
+              <span class="tag">NumPy</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-link">View Repository →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Clients Choose Me -->
+  <section>
+    <div class="container">
+      <span class="section-tag">Working Together</span>
+      <h2 class="section-title">Why Freelance Clients Work With Me</h2>
+      <p class="section-subtitle">Delivering machine learning projects is more than just importing libraries; it is about communication, reliability, and business impact.</p>
+
+      <div class="why-hire-grid">
+        <div class="why-card">
+          <div class="why-num">01</div>
+          <h4>Production-Ready Code</h4>
+          <p>No messy notebooks left unorganized. You receive clean, modular Python scripts with comprehensive docstrings and requirements files.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-num">02</div>
+          <h4>Rigorous Evaluation</h4>
+          <p>I don't just rely on simple accuracy. I evaluate using precision-recall curves, confusion matrices, and cross-validation to prevent leakage.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-num">03</div>
+          <h4>Clear Communication</h4>
+          <p>Regular milestone check-ins, structured Git commits, and easy-to-understand summaries so non-technical stakeholders stay in the loop.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-num">04</div>
+          <h4>Rapid Turnaround</h4>
+          <p>Agile sprints to deliver Proof-of-Concepts (PoCs) quickly so you can test feasibility before scaling up infrastructure.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Stack -->
+  <section id="skills">
+    <div class="container">
+      <span class="section-tag">Skills &amp; Technologies</span>
+      <h2 class="section-title">Core Engineering Stack</h2>
+      <p class="section-subtitle">Equipped with specialized tools across the entire data lifecycle.</p>
+
+      <div class="skills-wrapper">
+        <div class="skill-box">
+          <h4><span>//</span> Machine Learning</h4>
+          <div class="skill-list">
+            <span class="skill-badge">Scikit-learn</span>
+            <span class="skill-badge">Supervised Learning</span>
+            <span class="skill-badge">Feature Engineering</span>
+            <span class="skill-badge">Hyperparameter Tuning</span>
+            <span class="skill-badge">Model Evaluation</span>
+            <span class="skill-badge">Ensemble Methods</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h4><span>//</span> Data Science &amp; Analysis</h4>
+          <div class="skill-list">
+            <span class="skill-badge">Python (OOP)</span>
+            <span class="skill-badge">Pandas</span>
+            <span class="skill-badge">NumPy</span>
+            <span class="skill-badge">Exploratory Data Analysis</span>
+            <span class="skill-badge">Matplotlib / Seaborn</span>
+            <span class="skill-badge">Data Cleaning</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h4><span>//</span> Deep Learning &amp; CV</h4>
+          <div class="skill-list">
+            <span class="skill-badge">Neural Networks</span>
+            <span class="skill-badge">Computer Vision</span>
+            <span class="skill-badge">Image Processing</span>
+            <span class="skill-badge">OpenCV</span>
+            <span class="skill-badge">Convolutional Filters</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h4><span>//</span> Engineering &amp; DB</h4>
+          <div class="skill-list">
+            <span class="skill-badge">SQL (MySQL / Postgres)</span>
+            <span class="skill-badge">Git &amp; GitHub</span>
+            <span class="skill-badge">Jupyter &amp; Colab</span>
+            <span class="skill-badge">Linux Environments</span>
+            <span class="skill-badge">Database Design</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education & Intensive Training -->
+  <section id="about">
+    <div class="container">
+      <span class="section-tag">Verified Background</span>
+      <h2 class="section-title">Education &amp; Professional Training</h2>
+      <p class="section-subtitle">Bridging strong foundational engineering principles with industry-vetted AI specialization.</p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">2026 — Present</div>
+          <div>
+            <div class="timeline-title">Machine Learning Specialist Trainee</div>
+            <div class="timeline-company">DEPI × Microsoft Egypt</div>
+            <p class="timeline-desc">Intensive specialization track focusing on practical machine learning pipelines, deep learning foundations, advanced data preprocessing, computer vision algorithms, and enterprise model evaluation practices.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">In Progress</div>
+          <div>
+            <div class="timeline-title">B.Sc. in Computer &amp; Communication Engineering</div>
+            <div class="timeline-company">Alexandria National University</div>
+            <p class="timeline-desc">Rigorous engineering foundation covering Database Systems, Operating Systems, Computer Architecture, Embedded Systems, and Applied Mathematics for Machine Learning.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">Practical Training</div>
+          <div>
+            <div class="timeline-title">Technical Systems &amp; Database Intern</div>
+            <div class="timeline-company">Alexandria Electricity Distribution &amp; Industrial Systems</div>
+            <p class="timeline-desc">Hands-on industry exposure analyzing industrial data systems, SQL query implementation, and automation using Python scripting in production utility environments.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action / Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Have an ML or Data Challenge?</h2>
+        <p>Let's collaborate to build high-precision models, automate data transformations, or bring your computer vision ideas to life.</p>
+        <div class="cta-buttons">
+          <a href="mailto:ahmd.ibrhim@gmail.com" class="btn btn-primary">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            Send Direct Inquiry
+          </a>
+          <a href="https://www.upwork.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            View Upwork Profile
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Ahmed Ibrahim · Machine Learning &amp; Data Science Engineer. Available globally on Upwork.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Project Category Filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+
+        projectCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
